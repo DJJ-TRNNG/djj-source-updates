@@ -24,6 +24,3 @@ jobs:
           git add latest state.json
           git commit -m "Checked the official sites" || exit 0
           git push
-      - name: Tell the owner when something changed
-        env: { GH_TOKEN: '${{ github.token }}' }
-        run: if [ -f report.md ]; then gh issue create --title "Library changes, $(date +%F)" --body-file report.md; fi
